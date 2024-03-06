@@ -1,4 +1,4 @@
-# Product Requirements Document (PRD)
+# Product Requirements Document
 ## Problem Description
 #### Student’s Perspective:
 The current classroom experience is hampered by outdated polling software that incurs an additional non-tuition cost. Lower cost software often lacks the features and responsiveness needed for today’s diverse range of devices and classes, hindering real-time engagement. Moreover, there’s an absence of innovative tools that could foster collaborative learning, such as intelligent grouping based on responses.
