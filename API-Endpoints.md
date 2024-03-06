@@ -427,3 +427,5 @@ Status Code | Description
 500 | Internal server error.
 
 ## Example Response
+```
+```
