@@ -1,15 +1,13 @@
-# API Endpoints
-
-## Create User
+# Create User
 Attempt to create an account, if successful send email confirmation. Will check if email is in use, will not validate for matching passwords or email formatting.
 
-### Authentication
+## Authentication
 Requires session cookie.
 
-### URL
+## URL
 `POST /users`
 
-### Request Form Data
+## Request Form Data
 Parameter | Type | Description | Requirement Type
 ---|---|---|---
 email | string | Email address of the user. | Required
@@ -18,7 +16,7 @@ confirmedPassword | string | Password of the user for validation. | Required
 firstName | string | User's first name. | Required
 lastName | string | User's last name. | Required
 
-### Example Request
+## Example Request
 ```
 fetch(`http://localhost:3001/users`, {
   method: 'POST',
@@ -33,32 +31,39 @@ fetch(`http://localhost:3001/users`, {
   .then(data => ...);
 ```
 
-### Response Parameters
+## Response Parameters
 Parameter | Type | Description
 ---|---|---
 token | string | The user token generated upon successful account creation. (Only for successful requests)
 error | string | Error message detailing why the request failed. (Only for failed requests)
 
-### Example Response
+## Status Codes
+Status Code | Description
+---|---
+201 | Account created successfully.
+400 | Bad request, required information missing or invalid.
+500 | Internal server error.
+
+## Example Response
 ```
 {
   'token': '6d167d57abd239ff77f67fd402d510b1f3b1286b10d03e7c48b30e200f529a8e'
 }
 ```
 
-## Update Password
+# Update Password
 Request password reset by sending an OTP reset code to the user's email if the email is attached to an account.
 
-### Authentication
+## Authentication
 None required, but utilizes user's email for identification.
 
-### URL
+## URL
 `PUT /users/password?email={email}`
 
-### Request Form Data
+## Request Form Data
 N/A - URL Query Parameters used.
 
-### Example Request
+## Example Request
 ```
 fetch(`http://localhost:3001/users/password?email=jdoe@example.com`, {
   method: 'PUT'
@@ -66,35 +71,38 @@ fetch(`http://localhost:3001/users/password?email=jdoe@example.com`, {
   .then(data => ...);
 ```
 
-### Response Parameters
+## Response Parameters
+N/A
+
+## Status Codes
 Status Code | Description
 ---|---
 200 | Email sent or account not found (for privacy).
 500 | Server error.
 
-### Example Response
+## Example Response
 ```
 {
   // Response is indicated through HTTP status code
 }
 ```
 
-## Authenticate
+# Authenticate
 Authenticate the user with credentials provided or use the token to authenticate.
 
-### Authentication
+## Authentication
 Optional initial authentication via email and password, or via session token.
 
-### URL
+## URL
 `POST /users/authenticate`
 
-### Request Form Data
+## Request Form Data
 Parameter | Type | Description | Requirement Type
 ---|---|---|---
 email | string | Email address of the user | Optional
 password | string | Password of the user | Optional
 
-### Example Request
+## Example Request
 ```
 fetch(`http://localhost:3001/users/authenticate`, {
   method: 'POST',
@@ -109,31 +117,38 @@ fetch(`http://localhost:3001/users/authenticate`, {
   .then(data => ...);
 ```
 
-### Response Parameters
+## Response Parameters
 Parameter | Type | Description
 ---|---|---
 token | string | The user token generated upon successful authentication.
 
-### Example Response
+## Status Codes
+Status Code | Description
+---|---
+200 | Authentication successful.
+401 | Unauthenticated, wrong credentials provided.
+500 | Internal server error.
+
+## Example Response
 ```
 {
   'token': '6d167d57abd239ff77f67fd402d510b1f3b1286b10d03e7c48b30e200f529a8e'
 }
 ```
 
-## Get User Information
+# Get User Information
 Retrieve user information by user ID after authenticating token.
 
-### Authentication
+## Authentication
 Requires valid user token.
 
-### URL
+## URL
 `GET /users/:user_id`
 
-### Request Form Data
+## Request Form Data
 N/A - URL Parameters used.
 
-### Example Request
+## Example Request
 ```
 fetch(`http://localhost:3001/users/12345`, {
   method: 'GET',
@@ -144,14 +159,21 @@ fetch(`http://localhost:3001/users/12345`, {
   .then(data => ...);
 ```
 
-### Response Parameters
+## Response Parameters
 Parameter | Type | Description
 ---|---|---
 email | string | Email address of the user.
 firstName | string | First name of the user.
 lastName | string | Last name of the user.
 
-### Example Response
+## Status Codes
+Status Code | Description
+---|---
+200 | User information successfully retrieved.
+404 | User not found.
+401 | Unauthorized access attempt.
+
+## Example Response
 ```
 {
   'email': 'jdoe@example.com',
@@ -160,16 +182,16 @@ lastName | string | Last name of the user.
 }
 ```
 
-## Edit User Information
+# Edit User Information
 Edit account information after authenticating with the old password or password reset token.
 
-### Authentication
+## Authentication
 Requires valid user token and either old password validation or password reset token.
 
-### URL
+## URL
 `PUT /users/:user_id`
 
-### Request Form Data
+## Request Form Data
 Parameter | Type | Description | Requirement Type
 ---|---|---|---
 email | string | New email address of the user. | Optional
@@ -180,7 +202,7 @@ firstName | string | New first name of the user. | Optional
 lastName | string | New last name of the user. | Optional
 emailConfirmation | string | Confirmation code sent to the new email. | Optional
 
-### Example Request
+## Example Request
 ```
 fetch(`http://localhost:3001/users/12345`, {
   method: 'PUT',
@@ -200,14 +222,22 @@ fetch(`http://localhost:3001/users/12345`, {
   .then(data => ...);
 ```
 
-### Response Parameters
+## Response Parameters
 Parameter | Type | Description
 ---|---|---
 email | string | Updated email address of the user.
 firstName | string | Updated first name of the user.
 lastName | string | Updated last name of the user.
 
-### Example Response
+## Status Codes
+Status Code | Description
+---|---
+200 | User information updated successfully.
+400 | Bad request, validation errors.
+401 | Unauthorized, wrong old password or token.
+500 | Internal server error.
+
+## Example Response
 ```
 {
   'email': 'newjdoe@example.com',
@@ -216,19 +246,19 @@ lastName | string | Updated last name of the user.
 }
 ```
 
-## Delete User
+# Delete User
 Delete a user account and associated data after authenticating token.
 
-### Authentication
+## Authentication
 Requires valid user token.
 
-### URL
+## URL
 `DELETE /users/:user_id`
 
-### Request Form Data
+## Request Form Data
 N/A - URL Parameters used.
 
-### Example Request
+## Example Request
 ```
 fetch(`http://localhost:3001/users/12345`, {
   method: 'DELETE',
@@ -239,33 +269,36 @@ fetch(`http://localhost:3001/users/12345`, {
   .then(data => ...);
 ```
 
-### Response Parameters
+## Response Parameters
+N/A
+
+## Status Codes
 Status Code | Description
 ---|---
 200 | Account successfully deleted.
 404 | Account not found or not authorized to delete.
 500 | Server error.
 
-### Example Response
+## Example Response
 ```
 {
   // Response is indicated through HTTP status code
 }
 ```
 
-## List Courses
+# List Courses
 List all courses a user is enrolled in, with differences between teacher and student roles.
 
-### Authentication
+## Authentication
 Requires valid user token.
 
-### URL
+## URL
 `GET /courses`
 
-### Request Form Data
+## Request Form Data
 N/A
 
-### Example Request
+## Example Request
 ```
 fetch(`http://localhost:3001/courses`, {
   method: 'GET',
@@ -276,34 +309,41 @@ fetch(`http://localhost:3001/courses`, {
   .then(data => ...);
 ```
 
-### Response Parameters
+## Response Parameters
 Parameter | Type | Description
 ---|---|---
 courses | Array | List of courses the user is enrolled in, with role-specific data.
 
-### Example Response
+## Status Codes
+Status Code | Description
+---|---
+200 | Successfully retrieved list of courses.
+401 | Unauthorized, token invalid.
+500 | Internal server error.
+
+## Example Response
 ```
 {
   'courses': [...]
 }
 ```
 
-## Create Course
+# Create Course
 Create a course and enroll the creator as a teacher.
 
-### Authentication
+## Authentication
 Requires valid user token.
 
-### URL
+## URL
 `POST /courses`
 
-### Request Form Data
+## Request Form Data
 Parameter | Type | Description | Requirement Type
 ---|---|---|---
 name | string | Name of the course. | Required
 description | string | Description of the course. | Required
 
-### Example Request
+## Example Request
 ```
 fetch(`http://localhost:3001/courses`, {
   method: 'POST',
@@ -319,14 +359,22 @@ fetch(`http://localhost:3001/courses`, {
   .then(data => ...);
 ```
 
-### Response Parameters
+## Response Parameters
 Parameter | Type | Description
 ---|---|---
 id | string | ID of the newly created course.
 name | string | Name of the newly created course.
 description | string | Description of the newly created course.
 
-### Example Response
+## Status Codes
+Status Code | Description
+---|---
+201 | Course created successfully.
+400 | Bad request, required information missing or invalid.
+401 | Unauthorized, token invalid.
+500 | Internal server error.
+
+## Example Response
 ```
 {
   'id': 'course123',
@@ -335,21 +383,21 @@ description | string | Description of the newly created course.
 }
 ```
 
-## Join Course
+# Join Course
 Enroll a user in a course section using a join code.
 
-### Authentication
+## Authentication
 Requires valid user token.
 
-### URL
+## URL
 `POST /courses/join`
 
-### Request Form Data
+## Request Form Data
 Parameter | Type | Description | Requirement Type
 ---|---|---|---
 joinCode | string | Join code for the course section. | Required
 
-### Example Request
+## Example Request
 ```
 fetch(`http://localhost:3001/courses/join`, {
   method: 'POST',
@@ -364,7 +412,18 @@ fetch(`http://localhost:3001/courses/join`, {
   .then(data => ...);
 ```
 
-### Response Parameters
+## Response Parameters
 Parameter | Type | Description
 ---|---|---
 section | string | The section the user was enrolled
+
+## Status Codes
+Status Code | Description
+---|---
+200 | Successfully joined the course.
+400 | Bad request, join code invalid.
+401 | Unauthorized, token invalid.
+404 | Course or section not found.
+500 | Internal server error.
+
+## Example Response
