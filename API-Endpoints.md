@@ -216,7 +216,7 @@ fetch(`http://localhost:3001/users/12345`, {
   }),
   headers: {
     'Content-Type': 'application/json',
-    'Authorization': 'Bearer exampleUserToken12345'
+    'Authorization': 'Bearer 6d167d57abd239ff77f67fd402d510b1f3b1286b10d03e7c48b30e200f529a8e'
   }
 }).then(response => response.json())
   .then(data => ...);
