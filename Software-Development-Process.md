@@ -65,15 +65,15 @@ By following this process, we aim to strike a balance between structure and flex
 
 ### Backlog Manager:
 - Coordinating the backlog and tasks for that particular week
-- Karin Ocheretny
+- Karin
 
 ### Frontend Developer and Quality Assurance:
 - Handling client-side development, ensuring a seamless user experience, and conducting software quality assurance.
-- Nils Streedain, Elijah Durban
+- Nils, Elijah
 
 ### Backend Developer:
 - Handling server-side development, ensuring robust database accessibility and API stability for front end team
-- Justin Fernbaugh, Karin Ocheretny
+- Justin, Karin
 
 ## Tooling
 Version Control | Project Management | Documentation | Test Framework | Linting and Formatting | CI/CD | IDE | Graphic Design
