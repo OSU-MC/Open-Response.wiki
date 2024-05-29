@@ -40,6 +40,11 @@ _Note: Docs currently use http://localhost:3000 for links. This should be update
 - Select **Create Lecture** and choose the lecture **Title Name**, **Lecture Description**, and **Lecture Order**.
 - Then select **Create Lecture** again.
 
+### Unpublish/Publish a Lecture
+- Navigate to the [MyClassroom Teacher Landing](http://localhost:3000) page and select **View** on the course you would like to publish/unpublish a question for.
+- On the **Sections** page, select the **View Section** button for the Section you would like to modify, then select **View Lecture**.
+- Toggle the **Publish Lecture** switch to configure if the Lecture is published.
+
 ## Add Questions
 - Navigate to the [MyClassroom Teacher Landing](http://localhost:3000) page and select **View** on the course you would like to add a question to.
 - In the left hand navigation page, choose **Questions**.
@@ -55,6 +60,11 @@ _Note: Docs currently use http://localhost:3000 for links. This should be update
 
 ### Remove a Question Choice
 - From the question creation page, select **x** next to the choice to be removed.
+
+### Unpublish/Publish a Question
+- Navigate to the [MyClassroom Teacher Landing](http://localhost:3000) page and select **View** on the course you would like to publish/unpublish a question for.
+- On the **Sections** page, select the **View Section** button for the Section you would like to modify, then select **View Lecture**.
+- Toggle the **Publish Question** switch on each question to configure which questions are published.
 
 ## Add Students to Section
 - Navigate to the [MyClassroom Teacher Landing](http://localhost:3000) page and select **View** on the course you would like to add a student to.
