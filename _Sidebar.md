@@ -1,8 +1,8 @@
 ## User Guides
 
-[[Student User Guide]]
-
 [[Teacher User Guide]]
+
+[[Student User Guide]]
 
 ## Developer Documentation
 
