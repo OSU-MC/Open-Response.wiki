@@ -1,5 +1,7 @@
 ## User Guides
 
+[[Admin User Guide]]
+
 [[Teacher User Guide]]
 
 [[Student User Guide]]
