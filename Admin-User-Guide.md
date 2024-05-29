@@ -41,4 +41,4 @@ npm run start
 ```
 
 ### Stop Application
-Press Ctrl+C to stop the server and shut down the Docker container.
+Press Ctrl+C to stop the server and shut down the Docker containers.
