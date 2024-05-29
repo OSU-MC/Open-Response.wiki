@@ -1,10 +1,10 @@
-### User Guides:
+## User Guides:
 
 [[Student User Guide]]
 
 [[Teacher User Guide]]
 
-### Project Documents:
+## Project Documents:
 
 [[Product Requirements Document]]
 
