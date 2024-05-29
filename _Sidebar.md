@@ -8,7 +8,7 @@
 
 [[API Endpoints]]
 
-## Project Documents
+## Project Planning Documents
 
 [[Product Requirements Document]]
 
