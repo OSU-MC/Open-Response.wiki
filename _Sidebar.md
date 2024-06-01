@@ -16,6 +16,8 @@
 
 [Backend Server Documentation](https://github.com/OSU-MC/MyClassroom/blob/dev/server/README.md)
 
+[Security Information](https://github.com/OSU-MC/MyClassroom/blob/dev/SECURITY.md)
+
 ## Project Planning Documents
 
 [[Product Requirements Document]]
