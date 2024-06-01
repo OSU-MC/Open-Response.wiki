@@ -10,6 +10,12 @@
 
 [[API Endpoints]]
 
+[Contributing Guidelines](https://github.com/OSU-MC/MyClassroom/blob/dev/CONTRIBUTING.md)
+
+[Frontend Client Documentation](https://github.com/OSU-MC/MyClassroom/blob/dev/client/README.md)
+
+[Backend Server Documentation](https://github.com/OSU-MC/MyClassroom/blob/dev/server/README.md)
+
 ## Project Planning Documents
 
 [[Product Requirements Document]]
