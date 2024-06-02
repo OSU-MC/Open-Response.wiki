@@ -1,4 +1,3 @@
-# Software Design and Architecture
 ## Introduction
 This document outlines the architecture for a web-based classroom polling application. A well-defined architecture ensures scalability, maintainability, low latency, and reliability, which are crucial for real-time polling and feedback in a classroom setting. Though the project has already been started by previous teams, the roadmap includes integrating a Learning Management System, expanding question type support, and establishing WebSocket connections for live updates, aiming to continuously improve the system for an enhanced interactive learning experience. Moreover, the architecture should also allow modularity such that additional features can be added over time. Moreover, the architecture should maintain that the code stays readable such that contributors from the open-source community can make high-impact contributions.
 
