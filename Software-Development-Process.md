@@ -1,4 +1,3 @@
-# Software Development Process
 ## Principles
 ### Responsive Communication:
 Team members agree to respond to all communications within 24 hours to maintain a steady flow of information and address queries or concerns promptly.
