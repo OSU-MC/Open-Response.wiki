@@ -1,4 +1,3 @@
-# Admin User Guide
 ## Install Application
 ### 1. Install Docker
 - Docker is used to containerize multiple segments of the backend application.
