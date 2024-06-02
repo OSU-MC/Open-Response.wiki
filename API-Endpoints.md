@@ -2,7 +2,7 @@
 
 Attempt to create an account, if successful send email confirmation. Will check if email is in use, will not validate for matching passwords or email formatting.
 
-## Authentication Definition
+## Authentication
 
 Requires session cookie.
 
