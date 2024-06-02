@@ -1,4 +1,3 @@
-# Teacher User Guide
 _Note: Docs currently use http://localhost:3000 for links. This should be updated for a live site._
 
 ## Account
