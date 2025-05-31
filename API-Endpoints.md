@@ -707,6 +707,189 @@ fetch(`http://localhost:3001/courses/join`, {
   - Success: `200 OK`, `{ enrollment: { ... } }`
   - Error: `403 Forbidden`, `400 Bad Request`, `{ error: "message" }`
 
+## Lectures in Section API
+
+Base path: `/courses/:course_id/sections/:section_id/lectures`
+
+---
+
+### GET /courses/:course_id/sections/:section_id/lectures/live
+
+- **Description**: Get the currently live lecture for a student in a section if one exists.
+- **Request**:
+  - Params:
+    - `course_id`: `number`
+    - `section_id`: `number` (used as user ID)
+- **Response**:
+  - Success: `200 OK`
+    ```json
+    {
+      "filteredLecture": {
+        "name": "string",
+        "id": "number",
+        "isLive": true,
+        "closedAt": "datetime"
+      }
+    }
+    ```
+  - Errors:
+    - `403 Forbidden` – Not enrolled
+    - `404 Not Found` – No live lecture found
+
+---
+
+### GET /courses/:course_id/sections/:section_id/lectures
+
+- **Description**: Get all lectures in a section (Teacher only).
+- **Request**:
+  - Params:
+    - `course_id`: `number`
+    - `section_id`: `number`
+- **Response**:
+  - Success: `200 OK`
+    ```json
+    {
+      "lectures": [
+        {
+          "id": "number",
+          "title": "string",
+          "attendanceMethod": "string",
+          "published": true,
+          "isLive": false,
+          ...
+        }
+      ]
+    }
+    ```
+  - Errors:
+    - `403 Forbidden` – Not a teacher
+    - `404 Not Found` – Section not found
+
+---
+
+### POST /courses/:course_id/sections/:section_id/lectures
+
+- **Description**: Add a lecture to a section.
+- **Request**:
+  - Params:
+    - `course_id`: `number`
+    - `section_id`: `number`
+  - Body:
+    ```json
+    {
+      "lectureId": "number",
+      "attendanceMethod": "string",
+      "weight": "number"
+    }
+    ```
+- **Response**:
+  - Success: `200 OK`
+    ```json
+    {
+      "id": "number",
+      "sectionId": "number",
+      "lectureId": "number",
+      "attendanceMethod": "string",
+      "published": false
+    }
+    ```
+  - Errors:
+    - `400 Bad Request` – Missing or duplicate lecture
+    - `403 Forbidden` – Not a teacher
+    - `404 Not Found` – Section or lecture not found
+
+---
+
+### PUT /courses/:course_id/sections/:section_id/lectures/:lecture_id
+
+- **Description**: Toggle publish status of a lecture in a section (Teacher only).
+- **Request**:
+  - Params:
+    - `course_id`: `number`
+    - `section_id`: `number`
+    - `lecture_id`: `number`
+- **Response**:
+  - Success: `200 OK`
+  - Errors:
+    - `400 Bad Request` – Invalid relationships
+    - `403 Forbidden` – Not a teacher
+    - `404 Not Found` – Section not found
+
+---
+
+### DELETE /courses/:course_id/sections/:section_id/lectures/:lecture_id
+
+- **Description**: Delete a lecture from a section (Teacher only).
+- **Request**:
+  - Params:
+    - `course_id`: `number`
+    - `section_id`: `number`
+    - `lecture_id`: `number`
+- **Response**:
+  - Success: `200 OK`
+    ```json
+    {
+      "message": "LectureForSection deleted successfully"
+    }
+    ```
+  - Errors:
+    - `403 Forbidden` – Not a teacher
+    - `404 Not Found` – Section or lecture not found
+
+---
+
+### GET /courses/:course_id/sections/:section_id/lectures/:lecture_id/questions
+
+- **Description**: Get all questions for a lecture in a section (Teacher only).
+- **Request**:
+  - Params:
+    - `course_id`: `number`
+    - `section_id`: `number`
+    - `lecture_id`: `number`
+- **Response**:
+  - Success: `200 OK`
+    ```json
+    {
+      "questions": [
+        {
+          "id": "number",
+          "text": "string",
+          "type": "string",
+          ...
+        }
+      ]
+    }
+    ```
+  - Errors:
+    - `403 Forbidden` – Not a teacher
+    - `404 Not Found` – Section, lecture, or lectureForSection not found
+
+---
+
+### PUT /courses/:course_id/sections/:section_id/lectures/:lecture_id/live/:live_status
+
+- **Description**: Update the `isLive` status of a lecture in a section.
+- **Request**:
+  - Params:
+    - `course_id`: `number`
+    - `section_id`: `number`
+    - `lecture_id`: `number`
+    - `live_status`: `boolean` (e.g., `true` or `false`)
+- **Response**:
+  - Success: `200 OK`
+  - Errors:
+    - `400 Bad Request` – Invalid data or relationship
+    - `403 Forbidden` – Not a teacher
+    - `404 Not Found` – Section or lecture not found
+
+---
+
+## Notes
+
+- All routes require authentication.
+- Teachers can only modify data for courses they teach.
+- Students can access live lecture info if enrolled.
+
 ## Sections
 
 ### POST /courses/:course_id/sections
@@ -765,33 +948,87 @@ fetch(`http://localhost:3001/courses/join`, {
 
 ### POST /courses/:course_id/lectures/:lecture_id/questions/:question_id/responses
 
-- **Description**: Submit a response to a question in a lecture
+- **Description**: Submit a new response to a question within a lecture. Only students enrolled in the course can respond. The submission must contain at least two selected answers. The score is computed using a weighted scheme based on correct and incorrect selections.
 - **Request**:
-  - Params: `course_id: "string"`, `lecture_id: "string"`, `question_id: "string"`
+  - Params:
+    - `course_id`: `string`
+    - `lecture_id`: `string`
+    - `question_id`: `string`
   - Body:
     ```json
     {
-      "answers": { ... }
+      "answers": {
+        "0": true,
+        "1": false,
+        ...
+      }
     }
     ```
+  - Query (optional):
+    - `points`: `number` (Overrides computed correct points)
+    - `totalPoints`: `number` (Overrides computed total possible points)
+
 - **Response**:
-  - Success: `201 Created`, `{ response: { ... } }`
-  - Error: `400 Bad Request`, `403 Forbidden`, `{ error: "message" }`
+  - Success: `201 Created`
+    ```json
+    {
+      "response": {
+        "id": "string",
+        "submission": { ... },
+        "score": "number",
+        "points": "number",
+        "totalPoints": "number",
+        ...
+      }
+    }
+    ```
+  - Errors:
+    - `400 Bad Request` – Invalid parameters or insufficient answer options
+    - `403 Forbidden` – User is not a student in the course
+    - `404 Not Found` – Section, lecture, or question not found
+
+---
 
 ### PUT /courses/:course_id/lectures/:lecture_id/questions/:question_id/responses/:response_id
 
-- **Description**: Resubmit a response to a question in a lecture
+- **Description**: Resubmit or update a response to a question in a lecture. Only the original student who submitted the response can update it. The question must be published and valid. At least two options must be submitted.
 - **Request**:
-  - Params: `course_id: "string"`, `lecture_id: "string"`, `question_id: "string"`, `response_id: "string"`
+  - Params:
+    - `course_id`: `string`
+    - `lecture_id`: `string`
+    - `question_id`: `string`
+    - `response_id`: `string`
   - Body:
     ```json
     {
-      "answers": { ... }
+      "answers": {
+        "0": true,
+        "1": false,
+        ...
+      }
     }
     ```
+  - Query (optional):
+    - `points`: `number` (Overrides computed correct points)
+    - `totalPoints`: `number` (Overrides computed total possible points)
+
 - **Response**:
-  - Success: `200 OK`, `{ response: { ... } }`
-  - Error: `400 Bad Request`, `403 Forbidden`, `{ error: "message" }`
+  - Success: `200 OK`
+    ```json
+    {
+      "response": {
+        "id": "string",
+        "submission": { ... },
+        "score": "number",
+        ...
+      }
+    }
+    ```
+  - Errors:
+    - `400 Bad Request` – Invalid request parameters or insufficient answers
+    - `403 Forbidden` – Not authorized to edit the response
+    - `404 Not Found` – Response, question, or lecture not found
+
 
 ## Questions
 
@@ -912,27 +1149,45 @@ fetch(`http://localhost:3001/courses/join`, {
 
 ### GET /courses/:course_id/grades
 
-- **Description**: Get grades for each student in the course (teacher) or get their own grade for the course (student)
+- **Description**: 
+  - If the requester is a **teacher**, returns a list of all students in the course along with their overall course grades.
+  - If the requester is a **student**, returns only their own course grade.
 - **Request**:
-  - Params: `course_id: "string"`
+  - Params:
+    - `course_id: string` — The ID of the course.
 - **Response**:
-  - Success: `200 OK`, `[...]`
-  - Error: `403 Forbidden`, `{ error: "message" }`
+  - **Success**: `200 OK`
+    - Teacher: `[{ studentId, studentName, grade }]`
+    - Student: `{ studentId, studentName, grade }`
+  - **Error**:
+    - `403 Forbidden`: `{ error: "message" }`
 
 ### GET /courses/:course_id/sections/:section_id/grades/all
 
-- **Description**: Get all grades for a section
+- **Description**: 
+  - Returns all students’ grades for a specific section of a course. Accessible by **teachers** only.
 - **Request**:
-  - Params: `course_id: "string"`, `section_id: "string"`
+  - Params:
+    - `course_id: string` — The ID of the course.
+    - `section_id: string` — The ID of the section.
 - **Response**:
-  - Success: `200 OK`, `[{ studentId, studentName, grade }]`
-  - Error: `403 Forbidden`, `{ error: "message" }`
+  - **Success**: `200 OK`
+    - `[{ studentId, studentName, grade }]`
+  - **Error**:
+    - `403 Forbidden`: `{ error: "message" }`
 
 ### GET /courses/:course_id/sections/:section_id/grades/:student_id
 
-- **Description**: Get grades for a specific student in a section
+- **Description**: 
+  - Returns grade details for a **specific student** in a specific section. Accessible by teachers or the student themselves.
 - **Request**:
-  - Params: `course_id: "string"`, `section_id: "string"`, `student_id: "string"`
+  - Params:
+    - `course_id: string` — The ID of the course.
+    - `section_id: string` — The ID of the section.
+    - `student_id: string` — The ID of the student.
 - **Response**:
-  - Success: `200 OK`, `{ studentId, studentName, grade }`
-  - Error: `403 Forbidden`, `404 Not Found`, `{ error: "message" }`
+  - **Success**: `200 OK`
+    - `{ studentId, studentName, grade }`
+  - **Error**:
+    - `403 Forbidden`: `{ error: "message" }`
+    - `404 Not Found`: `{ error: "message" }`
