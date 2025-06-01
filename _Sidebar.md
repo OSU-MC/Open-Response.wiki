@@ -1,3 +1,6 @@
+[License](https://github.com/OSU-MC/Open-Response/blob/main/LICENSE)
+[Code of Conduct](https://github.com/OSU-MC/Open-Response/blob/main/CODE_OF_CONDUCT.md)
+
 ## User Guides
 
 [[Admin User Guide]]
@@ -10,18 +13,27 @@
 
 [[API Endpoints]]
 
-[Contributing Guidelines](https://github.com/OSU-MC/MyClassroom/blob/main/CONTRIBUTING.md)
+[Contributing Guidelines](https://github.com/OSU-MC/Open-Response/blob/main/CONTRIBUTING.md)
 
-[Frontend Client Documentation](https://github.com/OSU-MC/MyClassroom/blob/main/client/README.md)
+[Frontend Documentation](https://github.com/OSU-MC/Open-Response/blob/main/client/README.md)
 
-[Backend Server Documentation](https://github.com/OSU-MC/MyClassroom/blob/main/server/README.md)
+[Core REST API Documentation](https://github.com/OSU-MC/Open-Response/blob/main/core/README.md)
 
-[Security Information](https://github.com/OSU-MC/MyClassroom/blob/main/SECURITY.md)
+[Websocket Server Documentation](https://github.com/OSU-MC/Open-Response/blob/main/socket/README.md)
 
-## Project Planning Documents
+[Testing Documentation](https://github.com/OSU-MC/Open-Response/blob/main/docs/TESTING.md)
 
-[[Product Requirements Document]]
+[Deployment Documentation](https://github.com/OSU-MC/Open-Response/blob/main/docs/DEPLOYMENT.md)
+
+[Orchestration Documentation](https://github.com/OSU-MC/Open-Response/blob/main/docs/ORCHESTRATION.md)
+
+[Security Information](https://github.com/OSU-MC/Open-Response/blob/main/SECURITY.md)
+
+## Project Planning Documents (2024-2025)
+
+[[Requirements and Scope of Work]]
 
 [[Software Design and Architecture]]
 
-[[Software Development Process]]
+[[Software Development Process and Team Charter]]
+

@@ -5,16 +5,16 @@
   - For advanced users with headless server deployments, Docker CLI is recommended.
   - For less advanced installations, and development, Docker Desktop is recommended for simpler configuration and troubleshooting
 
-### 2. Download MyClassroom
+### 2. Download Open-Response
 Run the following command to download the latest release (you may need to update the version to a more recent release):
 ```
-git clone git@github.com:OSU-MC/MyClassroom.git --branch v0.2.0
+git clone git@github.com:OSU-MC/Open-Response.git --branch v0.2.0
 ```
 
 ### 3. Install Dependencies
 Navigate to the cloned repository
 ```
-cd MyClassroom
+cd Open-Response
 ```
 
 Install the application dependencies:
@@ -30,8 +30,8 @@ npm run config
 _Note: When running the config script, you can modify the default values it you then save_
 
 ### Manually Configure
-- Modify /server/.env to update the MyClassroom Server configuration.
-- Modify /client/.env to update the MyClassroom Client configuration.
+- Modify /server/.env to update the Open-Response Server configuration.
+- Modify /client/.env to update the Open-Response Client configuration.
 
 ### Start Application
 To automatically start the backend containers, and build/deploy the frontend server with a single command, run the following:

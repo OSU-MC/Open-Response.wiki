@@ -2,7 +2,7 @@ _Note: Docs currently use http://localhost:3000 for links. This should be update
 
 ## Account
 ### Sign Up
-- Navigate to the [MyClassroom Signup](http://localhost:3000/create) page and select **I am a teacher**.
+- Navigate to the [Open-Response Signup](http://localhost:3000/create) page and select **I am a teacher**.
 - Enter the following information to create your account:
   - First Name
   - Last Name
@@ -11,7 +11,7 @@ _Note: Docs currently use http://localhost:3000 for links. This should be update
 - Then select **Get Started**.
 
 ### Log In
-- Navigate to the [MyClassroom Log In](http://localhost:3000/login) page and enter your email and password.
+- Navigate to the [Open-Response Log In](http://localhost:3000/login) page and enter your email and password.
 - Then select **Log in**.
 
 #### Forgot Password
@@ -20,32 +20,32 @@ _Note: Docs currently use http://localhost:3000 for links. This should be update
 - Check your email and enter the code received, then submit and enter a new password.
 
 ### Edit Profile Information
-- Navigate to the [MyClassroom Profile](http://localhost:3000/profile) page, then select **Edit**.
+- Navigate to the [Open-Response Profile](http://localhost:3000/profile) page, then select **Edit**.
 - Edit any of the information you would like to update, then select **Save**.
 
 ## Managing Courses
 ### Create Course
-- Navigate to the [MyClassroom Teacher Landing](http://localhost:3000) page and select **+ Create Course**.
+- Navigate to the [Open-Response Teacher Landing](http://localhost:3000) page and select **+ Create Course**.
 - Enter the **Course Name** and **Course Description**, then select whether or not the course should be published.
 - When ready, select **+ Create Course**.
 
 ### Create Section within Course
-- Navigate to the [MyClassroom Teacher Landing](http://localhost:3000) page and select **View** on the course you would like to add a section to.
+- Navigate to the [Open-Response Teacher Landing](http://localhost:3000) page and select **View** on the course you would like to add a section to.
 - Select **Create Section** and choose the unique section number, then select **Create Section** again.
 
 ### Create Lecture
-- Navigate to the [MyClassroom Teacher Landing](http://localhost:3000) page and select **View** on the course you would like to add a lecture to.
+- Navigate to the [Open-Response Teacher Landing](http://localhost:3000) page and select **View** on the course you would like to add a lecture to.
 - In the left hand navigation page, choose **Lectures**.
 - Select **Create Lecture** and choose the lecture **Title Name**, **Lecture Description**, and **Lecture Order**.
 - Then select **Create Lecture** again.
 
 ### Unpublish/Publish a Lecture
-- Navigate to the [MyClassroom Teacher Landing](http://localhost:3000) page and select **View** on the course you would like to publish/unpublish a question for.
+- Navigate to the [Open-Response Teacher Landing](http://localhost:3000) page and select **View** on the course you would like to publish/unpublish a question for.
 - On the **Sections** page, select the **View Section** button for the Section you would like to modify, then select **View Lecture**.
 - Toggle the **Publish Lecture** switch to configure if the Lecture is published.
 
 ## Add Questions
-- Navigate to the [MyClassroom Teacher Landing](http://localhost:3000) page and select **View** on the course you would like to add a question to.
+- Navigate to the [Open-Response Teacher Landing](http://localhost:3000) page and select **View** on the course you would like to add a question to.
 - In the left hand navigation page, choose **Questions**.
 - Select **Create Question**, then enter the following information:
   - Question Stem - The question itself
@@ -61,11 +61,11 @@ _Note: Docs currently use http://localhost:3000 for links. This should be update
 - From the question creation page, select **x** next to the choice to be removed.
 
 ### Unpublish/Publish a Question
-- Navigate to the [MyClassroom Teacher Landing](http://localhost:3000) page and select **View** on the course you would like to publish/unpublish a question for.
+- Navigate to the [Open-Response Teacher Landing](http://localhost:3000) page and select **View** on the course you would like to publish/unpublish a question for.
 - On the **Sections** page, select the **View Section** button for the Section you would like to modify, then select **View Lecture**.
 - Toggle the **Publish Question** switch on each question to configure which questions are published.
 
 ## Add Students to Section
-- Navigate to the [MyClassroom Teacher Landing](http://localhost:3000) page and select **View** on the course you would like to add a student to.
+- Navigate to the [Open-Response Teacher Landing](http://localhost:3000) page and select **View** on the course you would like to add a student to.
 - On the **Sections** page, find the **Join Code** for the Section you would like the student to join, and share the code with them.
-- Instructions for students to join Courses can be found in the [Student User Guide](https://github.com/OSU-MC/MyClassroom/wiki/Student-User-Guide).
+- Instructions for students to join Courses can be found in the [Student User Guide](https://github.com/OSU-MC/Open-Response/wiki/Student-User-Guide).

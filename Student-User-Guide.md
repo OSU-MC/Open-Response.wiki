@@ -2,7 +2,7 @@ _Note: Docs currently use http://localhost:3000 for links. This should be update
 
 ## Account
 ### Sign Up
-- Navigate to the [MyClassroom Signup](http://localhost:3000/create) page and select **I am a student**.
+- Navigate to the [Open-Response Signup](http://localhost:3000/create) page and select **I am a student**.
 - Enter the following information to create your account:
   - First Name
   - Last Name
@@ -11,7 +11,7 @@ _Note: Docs currently use http://localhost:3000 for links. This should be update
 - Then select **Get Started**.
 
 ### Log In
-- Navigate to the [MyClassroom Log In](http://localhost:3000/login) page and enter your email and password.
+- Navigate to the [Open-Response Log In](http://localhost:3000/login) page and enter your email and password.
 - Then select **Log in**.
 
 #### Forgot Password
@@ -20,16 +20,16 @@ _Note: Docs currently use http://localhost:3000 for links. This should be update
 - Check your email and enter the code received, then submit and enter a new password.
 
 ### Edit Profile Information
-- Navigate to the [MyClassroom Profile](http://localhost:3000/profile) page, then select **Edit**.
+- Navigate to the [Open-Response Profile](http://localhost:3000/profile) page, then select **Edit**.
 - Edit any of the information you would like to update, then select **Save**.
 
 ## Join a Course
-- Navigate to the [MyClassroom Student Landing](http://localhost:3000) page.
+- Navigate to the [Open-Response Student Landing](http://localhost:3000) page.
 - Enter the course **Join Code** in the **Join Course** blip.
 - Then select **+ Join Course**.
 
 ## Join a Lecture
-- Navigate to the [MyClassroom Student Landing](http://localhost:3000) page and select **View** for the course you would like to join a lecture for.
+- Navigate to the [Open-Response Student Landing](http://localhost:3000) page and select **View** for the course you would like to join a lecture for.
 - Select **Join** lecture on the lecture you would like to join.
 
 ## Answer Lecture Questions
