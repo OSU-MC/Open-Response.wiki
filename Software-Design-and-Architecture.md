@@ -1,2 +1,2 @@
 # Software Design and Architecture
-You can view the full PDF document [here](https://github.com/OSU-MC/osu-mc.github.io/raw/main/archive/2024-2025/CS.025_Open-Response_Software_Design_and_Architecture.pdf).
+You can view the full PDF document [here](https://github.com/OSU-MC/osu-mc.github.io/blob/231b4a354c26a2246a0b4e42c5b3d7449e9ee60b/archive/2024-2025/CS.025%20-%20Open%20Response%20-%20Design%20Document.pdf).
